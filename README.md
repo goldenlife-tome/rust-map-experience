@@ -1,90 +1,75 @@
-<p align="center">
-<a href="https://github.com/liamcottle/atlas-for-rust"><img src="./public/icon_rounded.png" width="150"></a>
-</p>
+# Atlas for Rust
 
-<h2 align="center">Atlas for Rust</h2>
+"Atlas for Rust" is a desktop Electron + Vue2 app for interacting with Rust game servers via the Rust+ companion protocol.
 
-<p align="center">
-<a href="https://discord.gg/APQSQZNV7t"><img src="https://img.shields.io/badge/Discord-Liam%20Cottle's%20Discord-%237289DA?style=flat&logo=discord" alt="discord"/></a>
-<a href="https://twitter.com/liamcottle"><img src="https://img.shields.io/badge/Twitter-@liamcottle-%231DA1F2?style=flat&logo=twitter" alt="twitter"/></a>
-<br/>
-<a href="https://ko-fi.com/liamcottle"><img src="https://img.shields.io/badge/Donate%20a%20Coffee-liamcottle-yellow?style=flat&logo=buy-me-a-coffee" alt="donate on ko-fi"/></a>
-<a href="./donate.md"><img src="https://img.shields.io/badge/Donate%20Bitcoin-bc1qy22smke8n4c54evdxmp7lpy9p0e6m9tavtlg2q-%23FF9900?style=flat&logo=bitcoin" alt="donate bitcoin"/></a>
-</p>
+## Project summary
 
-## What is Atlas
+- Electron app with Vue 2 UI
+- Backend uses Rust+ protobuf messages (`rustplus.proto`) and remote server management
+- Map rendering via Leaflet
+- Storage via `electron-store`
+- Push notifications handled with `@liamcottle/push-receiver`, FCM + Expo integration
 
-Atlas is an **unofficial** interactive map experience for [Rust](https://rust.facepunch.com/). It uses the same websocket protocol that the official [Rust+ Companion app](https://rust.facepunch.com/companion) uses to communicate with the Rust game servers.
+## Key features
 
-<img src="./docs/map.png">
+- Server connect/pairing UI
+- Server list and status
+- Rust in-game item search and vending management
+- Live player/location updates on map
+- Notification handling for events
+- Config persistence and safe cross-platform behavior
 
-## Features
+## Install dependencies
 
-- Shows a realtime updating interactive map, including:
-    - Hackable Crates
-    - Cargo Ship
-    - Chinook
-    - Explosions
-    - Vending Machines
-    - Team Members
-- Shows realtime server stats
-    - Current player count
-    - How long since last wipe
-- Send and Receive realtime Team Chat messages
-- Search items for sale in Vending Machines across the map
-- Supports "Pairing" with Rust Servers from the in game menu
-- Supports adding Rust servers manually without using the in game pairing menu
-    - Useful if you run your own server and have access to server files
-
-## Features to Implement
-
-- Map
-    - Add custom markers with colour and name to the map
-- Smart Devices
-    - Pair with Smart Devices
-    - View list of Smart Devices per server
-    - User could place custom markers on map showing where Smart Alarms are triggered
-- Atlas Auto Updater, currently users will need to update manually from GitHub releases
-
-## How to Install
-
-- Download the latest installer from [Releases](https://github.com/liamcottle/atlas-for-rust/releases)
-- After downloading, run `AtlasForRust-x.y.z-win.exe`
-- Connect with Rust+ from the Atlas welcome screen
-- Pair with your Rust server from the in game menu
-
-## How to build for development
-
-Download and Install Dependencies
-
-```
-git clone https://github.com/liamcottle/atlas-for-rust.git
-cd atlas-for-rust
-npm install
+```sh
+npm ci
 ```
 
-Run Electron app for Development
+> On first install, `electron-builder install-app-deps` runs via `postinstall`.
 
-```
-npm run electron:serve
-```
+## Development
 
-## Build for Mac, Windows and Linux
-
-At this stage, GitHub actions only builds and releases Windows versions of Atlas. However, if you want to run Atlas on Mac or Linux, you can use the command below.
-
-```
-npm run electron:build -- --mac --win --linux
+```sh
+npm run serve          # run Vue web app
+npm run electron:serve # run Electron app in development mode
 ```
 
-## Updating Rust Assets
+## Build
 
-Atlas uses images and metadata from the Rust game files. These can be updated with the [update_assets.js](./update_assets.js) script.
-
-```shell
-node update_assets.js "<drive>:\SteamLibrary\steamapps\common\Rust"
+```sh
+npm run build          # Vue production build
+npm run electron:build # Build production desktop application
 ```
+
+## Project structure
+
+- `src/`: Vue app and Electron startup
+  - `App.vue`, `main.js`, `background.js`, `preload.js`
+  - `components/`: Vue components including server flow and modals
+  - `js/ipc`: electron IPC handlers for Rust companion + notifications
+  - `js/datastore`: config + server store abstractions
+  - `items.json`: Rust item metadata
+- `public/`: assets, static files, and `rustplus.proto`
+- `tools/RustAssetManager.js`: asset helper script
+
+## Dependencies
+
+- Vue 2, Vue Router style components
+- TailwindCSS via `vue-cli-plugin-tailwind`
+- Leaflet (`vue2-leaflet`) for map view
+- `protobufjs`, `json-bigint` for Rust+ protocol messages
+
+## Notes
+
+- Electron `main` entrypoint: `src/background.js`
+- Renderer entrypoint: `src/main.js`
+- The app seems intended for Rust game server owners who use Rust+ mobile companion API
 
 ## Contributing
 
-If you have a feature request, or find a bug with Atlas, please open an issue here on GitHub.
+- Fork and create feature branches
+- Keep Vue and Electron versions aligned with `package.json`
+
+## License
+
+MIT (confirm/add your project license file as needed)
